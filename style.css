@@ -396,3 +396,42 @@ button:focus {
     }
 
 }
+
+
+/* ======================================================
+   THEKEDAAR THEME
+====================================================== */
+
+body.thekedaar-theme .container {
+    background-color: #D98282;
+}
+
+body.thekedaar-theme .navbar {
+    background-color: #542D35;
+}
+
+body.thekedaar-theme .nav-btn.active {
+    background-color: #D98282;
+    color: #542D35;
+}
+
+body.thekedaar-theme .nav-btn:hover {
+    background-color: #40232A;
+    color: #F5C6C6;
+}
+
+body.thekedaar-theme button {
+    background-color: #542D35;
+}
+
+body.thekedaar-theme button:hover {
+    background-color: #40232A;
+    color: #F5C6C6;
+}
+
+body.thekedaar-theme button:focus,
+body.thekedaar-theme .ctnt_box:focus,
+body.thekedaar-theme select:focus {
+    outline-color: #542D35;
+    border-color: #542D35;
+}
