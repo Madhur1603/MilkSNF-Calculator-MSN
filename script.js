@@ -73,8 +73,11 @@ scheduleDailyReload();
 // SWITCH BETWEEN DOODHIYA / THEKEDAAR
 // ======================================================
 //
-// This function is also used by the navbar.
-// The main keyboard transition is Shift.
+// Shift:
+// Doodhiya → Thekedaar
+// Thekedaar → Doodhiya
+//
+// Theme also changes automatically.
 //
 // ======================================================
 
@@ -120,6 +123,12 @@ function showCalculator(type) {
         );
 
 
+        // Restore Doodhiya Theme
+        document.body.classList.remove(
+            "thekedaar-theme"
+        );
+
+
         document.getElementById(
             "milk"
         ).focus();
@@ -145,6 +154,12 @@ function showCalculator(type) {
         );
 
 
+        // Apply Thekedaar Red Theme
+        document.body.classList.add(
+            "thekedaar-theme"
+        );
+
+
         document.getElementById(
             "thekedaarMilk"
         ).focus();
@@ -159,9 +174,7 @@ function showCalculator(type) {
 // COMMON MILK VALUE CALCULATION
 // ======================================================
 //
-// IMPORTANT:
-// The original calculation formulas are kept exactly
-// the same as your previous calculator.
+// Original calculation formulas preserved.
 //
 // ======================================================
 
@@ -537,17 +550,6 @@ function handleDoodhiyaRefreshKey(event) {
 // ======================================================
 // THEKEDAAR CALCULATOR
 // ======================================================
-//
-// Step 1:
-//
-// SNF = (Fat × 0.2) + (CLR ÷ 4) + 0.14
-//
-// Step 2:
-//
-// Use that SNF in the exact same milk-value
-// calculation used by Doodhiya.
-//
-// ======================================================
 
 function calcThekedaar() {
 
@@ -634,7 +636,6 @@ function calcThekedaar() {
 
     // ==================================================
     // NOW USE CALCULATED SNF
-    // IN THE ORIGINAL CALCULATION
     // ==================================================
 
     const result =
@@ -724,40 +725,34 @@ function calcThekedaar() {
 
 function refreshThekedaar() {
 
-    // Clear Quantity
     document.getElementById(
         "thekedaarMilk"
     ).value = "";
 
-    // Clear Fat
     document.getElementById(
         "thekedaarFat"
     ).value = "";
 
-    // Clear CLR
     document.getElementById(
         "thekedaarClr"
     ).value = "";
 
-    // Clear Rate
     document.getElementById(
         "thekedaarRate"
     ).value = "";
 
-    // Reset SNF Method
     document.getElementById(
         "thekedaarMethod"
     ).value = "60/40";
 
-    // Hide previous results
     document.getElementById(
         "thekedaarResult"
     ).style.display = "none";
 
-    // Focus Quantity for next entry
     document.getElementById(
         "thekedaarMilk"
     ).focus();
+
 }
 
 
@@ -814,16 +809,6 @@ function moveCursor(
 
 // ======================================================
 // SHIFT KEY — SWITCH CALCULATORS
-// ======================================================
-//
-// Shift:
-// Doodhiya → Thekedaar
-//
-// Shift again:
-// Thekedaar → Doodhiya
-//
-// Holding Shift does not repeatedly switch.
-//
 // ======================================================
 
 document.addEventListener(
